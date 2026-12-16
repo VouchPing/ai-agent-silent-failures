@@ -1,0 +1,96 @@
+{
+  "name": "Repro: Silent HTTP 200 AI Agent Failure (Green Checkmark, Missing Booking)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "silent-booking-repro",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "reply-field",
+              "name": "reply",
+              "value": "Appointment #4821 confirmed for Thu 10:00.",
+              "type": "string"
+            },
+            {
+              "id": "tool-result-field",
+              "name": "toolResult",
+              "value": "={{ { ok: true, booking: null, warning: 'calendar_oauth_expired' } }}",
+              "type": "object"
+            },
+            {
+              "id": "synthetic-flag",
+              "name": "routedToSandbox",
+              "value": "={{ $json.headers?.['x-vouchping-synthetic'] === 'true' }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "simulated-swallowed-tool-error",
+      "name": "Simulated Swallowed Tool Failure",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [500, 300],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "respond-200",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Simulated Swallowed Tool Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simulated Swallowed Tool Failure": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "vouchping-silent-failure-repro"
+  }
+}

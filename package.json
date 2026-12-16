@@ -1,0 +1,30 @@
+{
+  "name": "ai-agent-silent-failures",
+  "version": "1.0.0",
+  "description": "Four reproducible HTTP 200 silent AI agent failures (n8n empty {}, phantom bookings, SSE tool-call lies, and Pass^k flake) demonstrating why classic uptime monitors stay green.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "demo": "node src/demo.mjs",
+    "server": "node src/server.mjs",
+    "test": "node --test test/failures.test.mjs"
+  },
+  "keywords": [
+    "ai-agents",
+    "n8n",
+    "silent-failures",
+    "synthetic-monitoring",
+    "tool-calling",
+    "pass-k",
+    "llm-reliability",
+    "langgraph"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VouchPing/ai-agent-silent-failures.git"
+  },
+  "homepage": "https://vouchping.com"
+}
