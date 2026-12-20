@@ -70,10 +70,11 @@ It also shows the safe production routing pattern: inspecting `X-VouchPing-Synth
 2. **Reading the assistant's text reply is not verification.** An agent claiming `"Order #8841 has been cancelled"` proves what the model generated, not what changed in your database, calendar, or CRM. Catching phantom actions requires a follow-up read-only `GET` check against the authoritative backend.
 3. **One staging test (`Pass^1`) hides reliability regressions.** An agent that succeeds 70% of the time passes a single manual check most of the time, yet fails a `Pass^3` release gate (`0.7^3 = 34%`) before you ship a prompt edit or model upgrade.
 
-## Technical guides
+## Documentation & technical guides
 
-If you are hardening production agents across n8n, LangGraph, or custom HTTP/SSE stacks, we wrote up the verification patterns behind these four cases:
+If you are hardening production agents across n8n, LangGraph, or custom HTTP/SSE stacks, we documented the setup patterns and wrote up the failure modes behind these four cases:
 
+- **VouchPing Documentation:** [Quickstart](https://vouchping.com/docs/quickstart) · [Safe Synthetic Testing](https://vouchping.com/docs/safe-synthetic-testing) · [Backend Verify Steps](https://vouchping.com/docs/backend-verify-steps) · [Full Docs](https://vouchping.com/docs)
 - [Catching Silent HTTP 200 Failures in n8n AI Agents](https://vouchping.com/guides/n8n-silent-http-200-failures)
 - [How to Verify AI Agent Tool Calls in Production Without an SDK](https://vouchping.com/guides/verify-ai-agent-tool-calls-without-sdk)
 - [Using Pass^k CI Release Gates Before Shipping AI Agent Changes](https://vouchping.com/guides/pass-k-ci-release-gates-for-ai-agents)
